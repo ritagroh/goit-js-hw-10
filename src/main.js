@@ -34,6 +34,8 @@ form.addEventListener('submit', event => {
   const row = addOrderRow(drink);
   makeOrder(delay, shouldResolve)
     .then(value => {
+      row.classList.remove('row-pending');
+      row.classList.add('row-ok');
       row.textContent = `✅ ${drink} · готове · ${value} ms`;
     })
     .catch(error => {
